@@ -1,5 +1,5 @@
 {
-  "name": "Simple-Parallax",
+  "name": "simple-parallax",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -17,5 +17,8 @@
     }
   },
   "packageManager": "pnpm@12.29.0",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
 }
