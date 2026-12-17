@@ -12,19 +12,20 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@simple-parallax/react": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/react-vite": "11.0.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.3",
     "react-docgen": "^8.0.2",
     "storybook": "11.0.5",
-    "@storybook/react-vite": "11.0.5"
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
   }
 }
