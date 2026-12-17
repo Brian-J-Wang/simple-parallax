@@ -16,5 +16,8 @@
   },
   "peerDependencies": {
     "react": "^19.3.1"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1"
   }
 }
