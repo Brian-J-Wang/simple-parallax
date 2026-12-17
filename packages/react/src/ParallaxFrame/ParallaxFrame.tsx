@@ -18,7 +18,7 @@ export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({ children, ...rest 
         }
     })
 
-    return <div className="parallax-frame" {...rest}>
+    return <div className="parallax-frame" style={{ "--x": mousePos.x, "--y": mousePos.y } as React.CSSProperties} {...rest}>
         {children}
     </div>
 }
