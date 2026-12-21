@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "paths": {
+    "@simple-parallax/lib": [
+      "../../packages/lib/src/index.ts"
+    ]
+  },
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
+}

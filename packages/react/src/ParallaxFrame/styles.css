@@ -1,4 +1,13 @@
 .parallaxFrame {
-    perspective: 1600px;
+    perspective: 800px;
+    perspective-origin: var(--xPercent) var(--yPercent);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.parallaxFrameContent {
+    grid-area: 1 / 1;
     transform-style: preserve-3d;
+    position: relative;
 }
