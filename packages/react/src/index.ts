@@ -1,5 +1,5 @@
-export { ParallaxFrame } from "./ParallaxFrame";
-export type { ParallaxFrameProps } from "./ParallaxFrame";
+export { ParallaxFrame } from "./ParallaxFrame/ParallaxFrame";
+export type { ParallaxFrameProps } from "./ParallaxFrame/ParallaxFrame";
 
-export { ParallaxLayer } from "./ParallaxLayer";
-export type { ParallaxLayerProps } from "./ParallaxLayer";
+export { ParallaxLayer } from "./ParallaxLayer/ParallaxLayer";
+export type { ParallaxLayerProps } from "./ParallaxLayer/ParallaxLayer";

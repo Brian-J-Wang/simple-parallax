@@ -1,4 +1,4 @@
-import { HTMLAttributes, ReactNode } from "react"
+import type { HTMLAttributes, ReactNode } from "react"
 
 export type ParallaxLayerProps = HTMLAttributes<HTMLDivElement> & {
     children: ReactNode

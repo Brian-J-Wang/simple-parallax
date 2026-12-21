@@ -1,4 +1,4 @@
-import styles from "./styles.module.css"
+import "./styles.css"
 import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react"
 import clsx from "clsx"
 
@@ -20,7 +20,7 @@ export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({ children, classNam
         }
     })
 
-    return <div className={clsx(styles.parallaxFrame, className)} style={{ "--x": mousePos.x, "--y": mousePos.y } as React.CSSProperties} {...rest}>
+    return <div className={clsx("parallax-frame", className)} style={{ "--x": mousePos.x, "--y": mousePos.y } as React.CSSProperties} {...rest}>
         {children}
     </div>
 }
