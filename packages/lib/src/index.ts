@@ -1,1 +1,1 @@
-export { clamp0to100 } from "./utils/Math.js";
+export { clamp0to100 } from "./utils/math.ts";
