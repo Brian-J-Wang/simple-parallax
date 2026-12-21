@@ -11,14 +11,16 @@ export default defineMain({
 	viteFinal(config) {
 		return mergeConfig(config, {
 			resolve: {
-				"@parallax/react": fileURLToPath(
-					new URL(
-						"../../../packages/react/src/index.ts",
-						import.meta.url,
+				alias: {
+					"@simple-parallax/react": fileURLToPath(
+						new URL(
+							"../../../packages/react/src/index.ts",
+							import.meta.url,
+						),
 					),
-				),
+				},
+				dedupe: ['react', 'react-dom']
 			},
-			dedupe: ['react', 'react-dom']
 		})
 	}
 });
