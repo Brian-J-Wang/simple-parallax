@@ -11,7 +11,8 @@ export type ParallaxFrameProps = HTMLAttributes<HTMLDivElement> & {
 export type ParallaxFrameConfig = {
     viewportPerspective?: "orthographic" | "perspective"
     mouseTracking: "frame" | "document"
-    intensity: number
+    intensity: number,
+    focalPoint: number
 }
 
 /**
@@ -20,7 +21,8 @@ export type ParallaxFrameConfig = {
 export const DEFAULT_CONFIG: ParallaxFrameConfig = {
     viewportPerspective: "perspective",
     mouseTracking: "frame",
-    intensity: 1
+    intensity: 1,
+    focalPoint: 0
 }
 
 /**
@@ -39,6 +41,7 @@ export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({ children, config =
         let y = 0
 
         frameRef.current?.style.setProperty("--intensity", `${config.intensity}`)
+        frameRef.current?.style.setProperty("--focalPoint", `${-config.focalPoint}px`)
 
         const update = () => {
             rafId = 0
