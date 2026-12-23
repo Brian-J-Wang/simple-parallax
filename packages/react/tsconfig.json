@@ -1,13 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
-  "paths": {
-    "@simple-parallax/lib": [
-      "../../packages/lib/src/index.ts"
-    ]
-  },
   "compilerOptions": {
+    "jsx": "react-jsx",
     "noEmit": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@simple-parallax/lib": [
+        "../../packages/lib/src/index.ts"
+      ]
+    }
   },
   "include": [
     "src"
