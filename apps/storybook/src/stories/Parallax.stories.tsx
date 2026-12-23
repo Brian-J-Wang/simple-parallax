@@ -28,6 +28,11 @@ const meta: Meta<StoryArgs> = {
             options: ['perspective', 'orthographic'],
             table: { category: 'Config' },
         },
+        focalPoint: {
+            control: { type: 'range', min: -100, max: 100, step: 10 },
+            description: 'Focal point of the parallax effect relative to the frame',
+            table: { category: 'Config' },
+        }
     },
     args: {
         children: null,
@@ -42,9 +47,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-    render: ({ intensity, mouseTracking, viewportPerspective }) => (
+    render: ({ intensity, mouseTracking, viewportPerspective, focalPoint }) => (
         <ParallaxFrame
-            config={{ intensity, mouseTracking, viewportPerspective }}
+            config={{ intensity, mouseTracking, viewportPerspective, focalPoint }}
             style={{ width: '100vw', height: '100vh' }}
         >
             <ParallaxLayer zIndex={-10} style={{ backgroundColor: "red", width: "150px", height: "150px" }}>
