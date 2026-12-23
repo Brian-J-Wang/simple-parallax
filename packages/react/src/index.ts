@@ -1,4 +1,4 @@
-export { ParallaxFrame } from "./ParallaxFrame/ParallaxFrame";
+export { ParallaxFrame, DEFAULT_CONFIG } from "./ParallaxFrame/ParallaxFrame";
 export type { ParallaxFrameProps } from "./ParallaxFrame/ParallaxFrame";
 
 export { ParallaxLayer } from "./ParallaxLayer/ParallaxLayer";
