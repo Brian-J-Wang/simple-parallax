@@ -1,6 +1,5 @@
-import "./styles.css"
 import { useEffect, useMemo, useRef, type HTMLAttributes, type ReactNode } from "react"
-import { clamp0to100 } from "@simple-parallax/lib"
+import { ParallaxController } from "@simple-parallax/lib"
 import clsx from "clsx"
 
 export type ParallaxFrameProps = HTMLAttributes<HTMLDivElement> & {
@@ -34,55 +33,27 @@ export const DEFAULT_CONFIG: ParallaxFrameConfig = {
 export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({ children, config = DEFAULT_CONFIG, className, ...rest }) => {
     const configMemo = useMemo(() => config, [config])
     const frameRef = useRef<HTMLDivElement>(null)
+    const controllerRef = useRef<ParallaxController | null>(null)
 
     useEffect(() => {
-        let rafId = 0
-        let x = 0
-        let y = 0
+        if (!frameRef.current) return;
 
-        frameRef.current?.style.setProperty("--intensity", `${config.intensity}`)
-        frameRef.current?.style.setProperty("--focalPoint", `${-config.focalPoint}px`)
-
-        const update = () => {
-            rafId = 0
-
-            if (!frameRef.current) {
-                return
-            }
-
-            frameRef.current?.style.setProperty("--xPercent", `${x}%`)
-            frameRef.current?.style.setProperty("--yPercent", `${y}%`)
+        if (!controllerRef.current) {
+            controllerRef.current = new ParallaxController(frameRef.current, configMemo)
+        } else {
+            controllerRef.current.updateConfig(configMemo)
         }
 
-        const updateMousePos = (event: MouseEvent) => {
-            if (config.mouseTracking == "frame") {
-                const frame = frameRef.current
-                if (!frame) return
-                const rect = frame.getBoundingClientRect()
-                x = rect.width > 0 ? ((event.clientX - rect.left) / rect.width) * 100 : 0
-                y = rect.height > 0 ? ((event.clientY - rect.top) / rect.height) * 100 : 0
-            } else {
-                x = window.innerWidth > 0 ? (event.clientX / window.innerWidth) * 100 : 0
-                y = window.innerHeight > 0 ? (event.clientY / window.innerHeight) * 100 : 0
-            }
-
-            x = clamp0to100(x)
-            y = clamp0to100(y)
-
-            if (!rafId) rafId = requestAnimationFrame(update)
-        }
-
-        document.addEventListener("mousemove", updateMousePos, { passive: true })
+        const cleanup = controllerRef.current.activate()
 
         return () => {
-            document.removeEventListener("mousemove", updateMousePos)
-            if (rafId) cancelAnimationFrame(rafId)
+            cleanup.deactivate()
         }
     }, [configMemo])
 
     return (
         <div ref={frameRef} className={clsx("parallaxFrame", className)} {...rest}>
-            <div className="parallaxFrameContent">
+            <div className="parallaxContent">
                 {children}
             </div>
         </div>

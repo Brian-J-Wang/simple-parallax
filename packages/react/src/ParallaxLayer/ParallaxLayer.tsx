@@ -1,5 +1,4 @@
 import type { HTMLAttributes } from "react"
-import "./styles.css"
 
 export type ParallaxLayerProps = HTMLAttributes<HTMLDivElement> & {
     zIndex: number

@@ -10,5 +10,12 @@
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@12.29.0",
-  "type": "module"
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/parallax.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }

@@ -4,12 +4,16 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-
 }
 
-.parallaxFrameContent {
+.parallaxContent {
     grid-area: 1 / 1;
     transform-style: preserve-3d;
     position: relative;
     transform: translateZ(var(--focalPoint, 0px))
+}
+
+.parallaxLayer {
+    position: absolute;
+    transform: translateX(-50%) translateY(-50%) translateZ(var(--zIndex));
 }
