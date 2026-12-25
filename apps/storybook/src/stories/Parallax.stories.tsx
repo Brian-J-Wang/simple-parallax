@@ -52,13 +52,16 @@ export const Default: Story = {
             config={{ intensity, mouseTracking, viewportPerspective, focalPoint }}
             style={{ width: '100vw', height: '100vh' }}
         >
-            <ParallaxLayer zIndex={-10} style={{ backgroundColor: "red", width: "150px", height: "150px" }}>
+            <ParallaxLayer zIndex={-5} style={{ backgroundColor: "red", width: "125px", height: "125px" }}>
+                ZerothLayer
+            </ParallaxLayer>
+            <ParallaxLayer zIndex={-10} style={{ backgroundColor: "orange", width: "150px", height: "150px" }}>
                 FirstLayer
             </ParallaxLayer>
-            <ParallaxLayer zIndex={-20} style={{ backgroundColor: "green", width: "200px", height: "200px" }}>
+            <ParallaxLayer zIndex={-20} style={{ backgroundColor: "yellow", width: "200px", height: "200px" }}>
                 Second Layer
             </ParallaxLayer>
-            <ParallaxLayer zIndex={-30} style={{ backgroundColor: "blue", width: "250px", height: "250px" }}>
+            <ParallaxLayer zIndex={-30} style={{ backgroundColor: "green", width: "250px", height: "250px" }}>
                 Third Layer
             </ParallaxLayer>
         </ParallaxFrame>
